@@ -1,4 +1,4 @@
-> [!SLOP WARNING]
+> [!WARNING]
 > The model, technical atlas, and even this README were generated entirely by AI. The reconstruction was checked briefly by eye, but its physical dimensions have not been verified. This is a best-effort approximation, errors in the geometry and measurements should be expected.
 
 # PlayStation VR2 (CFI-ZVR1)
