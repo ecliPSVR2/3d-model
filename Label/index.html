@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS VR2 · Identification print</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#182132;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,93%);margin:5vh auto}header,section{display:flex;gap:4%;justify-content:space-between}
+header{align-items:center;border-bottom:1px solid #ccd1d9;margin-bottom:32px;padding-bottom:15px}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:0}b{color:#1555a0}
+figure{margin:0;width:54%}canvas{display:block;width:100%;background:#272a31;border-radius:12px}
+form{width:42%}label{display:block;font-weight:600;margin-bottom:15px}input,select,button{display:block;font:inherit;width:100%;margin-top:5px;border:1px solid #c5cad1;background:white;padding:10px;border-radius:7px;color:inherit}
+input[type=file]{font-size:14px}button{background:#154fba;color:white;border:0;cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:default}summary{cursor:pointer}p,figcaption,small{font-size:14px;color:#516074}figcaption{margin-top:10px}
+#serial{font:18px monospace;letter-spacing:.08em}#status{font-weight:600;margin:12px 0}
+details{margin-top:20px}a{color:#154fba}@media(max-width:780px){section{display:block}figure,form{width:100%}form{margin-top:22px}}
+</style>
+<main><header><h1>PS VR2 · Identification print</h1><b>CFI-ZVR1 &nbsp; / &nbsp; R3.2</b></header>
+<section><figure><canvas id="preview" width="2048" height="2048"></canvas>
+<figcaption>Wearer left &nbsp; / &nbsp; 2048 × 2048 RGBA &nbsp; / &nbsp; The dark panel is for preview only.</figcaption></figure>
+<form onsubmit="return false">
+<label>Print layout<select id="layout"><option value="multi">English · multi-market</option><option value="edge">GIGAZINE · right-edge QR (partial)</option><option value="plain">Unassigned · no certification marks</option></select></label>
+<p id="note"></p>
+<label>Headset serial<input id="serial" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+<label>Origin line<input id="origin" maxlength="32" placeholder="Leave blank if unknown"></label>
+<small>The default serial is fictional. Anyone with the exported file can read the identifier. All processing stays in this browser.</small>
+<div id="status" role="status"></div>
+<button type="button" id="png">Save transparent PNG</button>
+<details><summary>Embed in a GLB</summary>
+<label>R3.2 headset file<input type="file" id="glb" accept=".glb"></label>
+<button type="button" id="save">Save updated GLB</button></details>
+<details><summary>Additional regional artwork</summary><p>Supply a transparent 2048 px square PNG. Leave the serial and QR clear. See the <a href="README.md">placement notes</a>.</p><input id="overlay" type="file" accept="image/png" aria-label="Custom artwork"></details>
+</form></section></main>
+<script src="qrcode.js"></script><script src="art.js"></script><script src="label.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const {paint,defaults,repack}=PSVR2Label;
+$('serial').value=defaults.serial;
+$('origin').value=defaults.origin;
+let generation=0;
+async function draw(){
+  const version=++generation;
+  $('save').disabled=$('png').disabled=true;
+  const layout=$('layout').value;
+  $('note').textContent={multi:'UKCA, RCM, CE, NOM and crossed-out bin with Canadian and electrical lines. Based on Sony’s diagram.',edge:'Only the edge of this print is documented. Unreadable headings and symbols are omitted. Market unconfirmed.',plain:'Neutral fallback for an unknown print. No market assignment.'}[layout];
+  try {
+    const file=$('overlay').files[0];
+    const overlay=file && await createImageBitmap(file);
+    if(overlay && (overlay.width!==2048 || overlay.height!==2048)) throw Error('Artwork must be 2048 × 2048.');
+    if(version!==generation) return;
+    const result=await paint($('preview'),{layout,serial:$('serial').value,origin:$('origin').value,overlay});
+    if(version!==generation) return;
+    $('status').textContent=result.modules+' × '+result.modules+' · QR level M'+(result.modules===25?' · lowercase fallback, unverified':'');
+    $('png').disabled=false;
+    $('save').disabled=!$('glb').files.length;
+  }catch(e){$('preview').width=2048;$('status').textContent=e.message}
+}
+function download(blob,name){
+  const link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=name; link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+document.querySelector('form').oninput=draw;
+$('png').onclick=()=>$('preview').toBlob(b=>download(b,'Label.png'));
+$('save').onclick=async()=>{
+  try{
+    const f=$('glb').files[0];
+    download(await repack(await f.arrayBuffer(),$('preview')),f.name.replace(/\.glb$/i,'-custom.glb'));
+  }catch(e){$('status').textContent=e.message}
+};
+draw();
+</script></html>

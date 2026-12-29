@@ -2,6 +2,44 @@
 
 **Subject:** Sony CFI-ZVR1, assembled retail headset at the short-band setting. AI-generated reconstruction from reference views. No scan, factory CAD, physical sample or toleranced part drawing was available.
 
+## v3.2 • Rear support and wearer-left print
+
+This revision starts from [ecliPSVR2/3d-model at bdddf71](https://github.com/ecliPSVR2/3d-model/tree/bdddf71a9a18bfde1305d4829efb705a387a5247). All entries in the published manifest matched before editing. The repo's general renders show the earlier revision. See the [attachment](Renders/anchor.png), [cable](Renders/wire.png), [eye cavity](Renders/left.png) and [printing](Renders/mark.png) renders for the changes. The model represents an assembled headset with the earphones removed.
+
+### What the second opening does
+
+1. Sony's [English instruction manual, p. 15](https://www.playstation.com/content/dam/global_pdc/en-gb/corporate/support/manuals/psvr2-docs/CFI-ZVR1_PSVR2_IM%24en-gb.pdf#page=15) labels A on the underside as the headphone attachment hole and B as the stereo headphone jack. In the separate headphone drawing, B is the fastener and C the plug. The two diagrams use different letter keys. On p. 14 the earpiece holders are a third feature used to park the buds.
+2. [GIGAZINE, 16 February 2023](https://gigazine.net/gsc_news/en/20230216-playstation-vr2-appearance/) describes installing both ends. Compare [empty band](https://i.gzn.jp/img/2023/02/16/playstation-vr2-appearance/18.jpg) and [fitting the harness](https://i.gzn.jp/img/2023/02/16/playstation-vr2-appearance/29.jpg). The underside photograph is rotated relative to the manual. The cable is a reliable side cue. The cable and jack share the wearer-left side. The plain opening sits on wearer right.
+3. [PPE unboxing](https://www.ppe.pl/news/313502/ps-vr2-unboxing-i-zdjecia-zestawu-kontrolery-sense-robia-wrazenie.html) provides a useful [oblique close-up](https://pliki.ppe.pl/storage/c26a9573fca51e562c5d/c26a9573fca51e562c5d.jpg) with the harness lifted. It shows a fine rounded edge cut directly into the dark insert, a distinct flush ring at the jack, and staggered gaps along the cable boot.
+4. Sony's [US D1,016,808 S, Fig. 10](https://patentimages.storage.googleapis.com/57/53/71/b3aa8640d743b7/USD1016808.pdf#page=11) shows the underside silhouette. That sheet omits the socket detail needed to derive either bore. It has no callout for diameter, fit, retention, depth or a cable gland section. I found no applicable dimensioned utility patent or toleranced production drawing for those features.
+
+| Parameter | Model, mm | Basis |
+|---|---:|---|
+| Right cylindrical bore | 5.60 diameter | Owner's rough reading, retained at nominal value. No tolerance implied. |
+| Right bore end | 7.00 below seat | Recessed dark closure for rendering. Blind vs through, stop depth, and internal retention remain unknown. |
+| Left bore | 3.60 diameter | Clearance representation for the 3.5 mm audio plug. The internal contact block is omitted. |
+| Centre separation | 142.404 | Unchanged pivot spacing. In the 890 px GIGAZINE underside photo, centres are about 562 px apart and the right mouth spans around 25 px, versus about 17 px for the audio opening. Their ratio supports unequal openings. A scale inferred from pivot spacing gives about 6.3 mm at the outer edge, subject to perspective, lip width and pixel selection. |
+| Seat datum | 0.55 inward | Relative to the v3.1 animation pivots. Moulded seat and pad locally reshaped for clearance. |
+| Tether envelope | 7.76 to 6.64 diameter | Model at axial stations 0 and 21.60. Last edge rolled. Nine lands and eight alternating relieved intervals inferred from the PPE and GIGAZINE photographs. |
+| Relief spacing | 2.50 pitch | Visual estimate. Groove depth, alternating webs, material, draft, anchoring and bend limits are unverified. |
+
+### Identification
+
+[Photo catalogue, regional discriminators, code verification and artwork measurements](../Label/README.md). Two independently decoded serials establish the bare payload in those examples. Origin, QR placement, certification row and country cannot be inferred from a serial alone.
+
+The SONY wordmark uses the model's press-reference contours. Sony describes [SST and its uses](https://www.sony.com/en/SonyInfo/design/stories/sst-font/). The English manual contains SST Roman, Medium, Light and Condensed and Arial Bold. The fixed text uses a raster reconstruction from the manual's SST Roman letterforms, with Light and fallback glyphs as needed. The dynamic origin and serial lines use Arial or a local sans serif fitted to ink bounds. Neither the manual nor the photographs establish the production print font. Font, spacing, symbol contours, curvature, size and ink colour are estimates. The nominal printed width is 29.4 mm within a 33.6 mm projected square. Surface distances vary with curvature.
+
+### R3.2 validation
+
+| Export | Nodes | Meshes | Triangles | Split vertices | Materials | Bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Compact | 195 | 171 | 259,453 | 145,804 | 23 | 9,206,480 |
+| Wired | 203 | 178 | 288,945 | 161,276 | 25 | 9,753,096 |
+
+Both GLBs were parsed and reimported into Blender 4.3.2. Six embedded images, no external buffers, unique node names, finite accessors, unit normals, no degenerate triangles or reversed mean normals found. All eight animation tracks compared to R3.1 by target, time and sample. The four press starts and endpoints match rest. Lens spacing spans 59–72 mm. Each opening passed 1,025 axial ray tests inside the nominal rim. These tests check digital clearance only.
+
+The dedicated 765-triangle mesh has 469 welded points. The wired rest-pose BVH check reports 251 intersecting pairs across the assembly and none involving Label.Left. The open perimeter on this print surface is intentional. Both new interior renders decoded to the synthetic serial. Changing to the partial preset and another serial through the editor changed only the image buffer view content in both GLBs. PNG alpha was decoded separately for all presets. No hardware authentication, measured optical accuracy or performance benchmark is implied.
+
 ## Dimensions and evidence
 
 | Feature | Basis | Value used |
@@ -27,7 +65,7 @@ The manual supplies the nominal envelope. The patent is an orthographic design r
 
 ## Limits
 
-No reliable switch-stroke measurements were located. Both mechanical releases have an authored stroke of roughly 1 mm. Power and function have shorter illustrative strokes. Dial sign for IPD, angular ranges, gearing, band travel and scope travel remain estimates. See the [model guide](PSVR2-v3.1-guide.md) for all values.
+No reliable switch-stroke measurements were located. Both mechanical releases have an authored stroke of roughly 1 mm. Power and function have shorter illustrative strokes. Dial sign for IPD, angular ranges, gearing, band travel and scope travel remain estimates. See the [model guide](PSVR2-v3.2-guide.md) for all values.
 
 The normal maps represent satin plastic, pebbled rubber, small symbol relief and Fresnel rings. Colours, gloss, groove spacing, marking sizes and positions, fastener heads and details of the USB plug are visual estimates. The optical materials respond to the scene and do not simulate transmission, distortion, tracking or IR optics. No serial numbers or regional stickers were inferred. The concealed service catch, internal electronics, individual shield clips, earphones and controllers are outside the visible headset assembly.
 
@@ -60,7 +98,7 @@ Each 0.67 mm-thick separator has a rounded crown, then extends downward. The con
 
 [USB-IF Type-C Cable and Connector Specification, release 2.0, figure 3-3, pages 46–48](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf#page=46). The end uses the 8.25 × 2.40 mm nominal plug shell, with 6.65 mm exposed and a 0.10 mm chamfer. The overmould spans 12.25 × 6.42 mm. The plug has a dark open insert and 22 contact representations on 0.50 mm pitch. This is a visual reconstruction of a full-featured plug. Sony-specific contact population, overmould dimensions, finishes and hidden construction remain unverified. No electrical functionality or compliance certification.
 
-## Recorded export verification
+## R3.1 verification record (historical)
 
 The checks below are from the model generation and validation records. They are software and visual checks, not physical measurements.
 
@@ -68,7 +106,7 @@ The checks below are from the model generation and validation records. They are 
 - Verified the ten rib meshes have closed edges after welding coincident UV splits.
 - Parsed the binary header, buffer views, accessors, indices and animation channels. All accessor values finite, indices in range, normals unit length within 0.001. No zero-area triangles or triangles with an opposing mean vertex normal were detected.
 - Reimported each file into an empty Blender scene. Set resting press translations from the first press keys. Replayed all eight clips. Lens separation agreed with the 59–72 mm sweep within 0.001 mm at 61 samples. All four press clips reached their authored depth and returned. The emitter has one material user. Release and ear-holder finishes are independently editable.
-- Sampled mesh intersections against button surrounds, lens shield, nose leaves, sensor, dial openings and the brow while moving. Moving-pair tests were limited to selected parts. The separate atlas lists all 258 intersecting mesh pairs in the static model, including joined surfaces and overlapping seats. The fixed rails intentionally enter the solid rear liner. These tests are sampled visual checks, not a collision guarantee, a watertightness test or a manufacturing fit analysis.
+- Sampled mesh intersections against button surrounds, lens shield, nose leaves, sensor, dial openings and the brow while moving. Moving-pair tests were limited to selected parts. The R03.1 atlas listed all 258 intersecting mesh pairs in the static model, including joined surfaces and overlapping seats. The fixed rails intentionally enter the solid rear liner. These tests are sampled visual checks, not a collision guarantee, a watertightness test or a manufacturing fit analysis.
 - Inspected reimported renders from orthogonal and oblique views. Studio lights and image denoising are external to the runtime asset. The GLBs are 8.44 MB and 8.99 MB respectively. Frame rate depends on the viewer, GPU and shading. No rendering performance benchmark was recorded.
 
 All 19 shared visor and LED boundary points agreed within 0.00002 mm in the exported mesh. The base UVs matched. Maximum absolute difference per normal component was 0.00011. White, red, blue and disabled emission were inspected. Blue was a colour test, not a documented hardware LED state.

@@ -5,7 +5,7 @@
 
 A textured 3D reconstruction of Sony's PlayStation VR2 headset, including its housing, headband, light shield, lenses, tracking cameras, controls and cable. The accompanying dimensional atlas documents the model down to its individual components.
 
-*v3.1 and R03.1 are internal revision names chosen during generation. They do not reflect any specific of the headset.*
+*v3.2 and R03.2 are internal revision names chosen during generation. They identify this reconstruction only.*
 
 ![Three-quarter front view of the PlayStation VR2 model](Model/Renders/overview.png)
 
@@ -16,37 +16,43 @@ A textured 3D reconstruction of Sony's PlayStation VR2 headset, including its ho
 | Research and modelling | GPT-6.3 Astra (OpenAI) |
 | Post-processing | GPT-6.2 Astra (OpenAI) |
 | Model formats | Blender, glTF 2.0 |
-| Geometry (wired model) | 179 meshes, 274,956 triangles, 24 materials |
+| Geometry (wired model) | 178 meshes, 288,945 triangles, 25 materials |
 | Articulation | 8 animation clips |
-| Technical atlas | 521 A2 sheets |
+| Technical atlas | 526 A2 sheets |
 | Subassemblies | 33 |
-| Axial profiles | 83 |
-| CAD drawings | 213 DXFs |
-| Measurement dataset | 18 CSV tables; 140,501 vertex positions within meshes and 415,160 edges |
+| Axial profiles | 76 retained ring sets and 4 revised sections |
+| CAD drawings | 216 DXFs |
+| Measurement dataset | 25 CSV tables, 147,578 welded points within meshes and 436,229 edges |
 
 ## Model
 
-The [Blender project](Model/PSVR2-v3.1.blend) contains the editable model. The two self-contained GLB files are available [with the long cable](Model/PSVR2-v3.1-wired.glb) and [without it](Model/PSVR2-v3.1.glb). The controls and adjustment mechanisms can be animated independently, and the status LED has a separate material. See the [model guide](Model/PSVR2-v3.1-guide.md) for dimensions, coordinates and animation controls.
+The [Blender project](Model/PSVR2-v3.2.blend) contains the editable model. The two self-contained GLB files are available [with the long cable](Model/PSVR2-v3.2-wired.glb) and [without it](Model/PSVR2-v3.2.glb). The controls and adjustment mechanisms can be animated independently, and the status LED has a separate material. See the [model guide](Model/PSVR2-v3.2-guide.md) for dimensions, coordinates and animation controls.
 
 ![Front view of the PlayStation VR2 model](Model/Renders/front.png)
 
 [More renders](Model/Renders/)
 
+## Wearer-left label
+
+Open the [label editor](Label/index.html) locally to generate a transparent PNG or repackage either GLB with a new serial and QR. The release uses a fictional serial. See [print variants and evidence](Label/README.md) for the English multi-market layout, the partly visible alternate layout and the unmarked fallback.
+
 ## Dimensional atlas
 
-The atlas contains orthographic drawings, cross-sections and dimensions extracted from the model. The drawing index begins on sheet 39.
+The atlas contains orthographic drawings, cross-sections and dimensions extracted from the model. The drawing index begins on sheet 39. See sheets 522–526 for the headphone fastener, stereo jack, strain relief and label. Seven component views were replaced in place. Earlier assembly views and marked historical sections retain R03.1 geometry. Use the current measurement tables and `Crosswalk.csv` for wired mesh IDs.
 
-[![Preview of the dimensional atlas](Atlas/PSVR2-R03-1-Preview.jpg)](Atlas/PSVR2-R03-1-Atlas.pdf)
+[![Preview of the dimensional atlas](Atlas/PSVR2-R03-2-Preview.jpg)](Atlas/PSVR2-R03-2-Atlas.pdf)
 
-- [PDF atlas](Atlas/PSVR2-R03-1-Atlas.pdf)
-- [DXF drawings](Atlas/PSVR2-R03-1-DXF.zip)
-- [Measurement tables and data dictionary](Atlas/PSVR2-R03-1-Measurements.zip)
+- [PDF atlas](Atlas/PSVR2-R03-2-Atlas.pdf)
+- [DXF drawings](Atlas/PSVR2-R03-2-DXF.zip)
+- [Measurement tables and data dictionary](Atlas/PSVR2-R03-2-Measurements.zip)
 
-The [reference notes](Model/PSVR2-v3.1-references.md) document the sources used to reconstruct the headset, including Sony's published specifications, patent drawings, teardown footage and photographs. Measurements derived from the digital model should not be mistaken for production dimensions.
+The [reference notes](Model/PSVR2-v3.2-references.md) document the sources used to reconstruct the headset, including Sony's published specifications, patent drawings, teardown footage and photographs. Measurements derived from the digital model should not be mistaken for production dimensions.
 
 [SHA-256 checksums](SHA256SUMS.txt)
 
 ## License
+
+The bundled JavaScript QR encoder has a separate [MIT notice](Label/README.md#third-party-encoder).
 
 The original model, renders, documentation and measurement data are made available under the [Creative Commons Attribution 4.0 International license](LICENSE), to the extent that the repository publisher holds rights in those materials. When sharing the material or adaptations under the license, credit this project, link to the repository where practicable, include the license and indicate any changes. Where the material is not protected by copyright or similar rights, attribution is appreciated.
 

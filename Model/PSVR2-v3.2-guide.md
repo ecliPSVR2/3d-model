@@ -2,17 +2,24 @@
 
 ## Load and frame
 
-[PSVR2-v3.1.glb](PSVR2-v3.1.glb) omits the long cable and USB-C end. The proprietary plug, short flex, connector marks and rear strain relief remain. [PSVR2-v3.1-wired.glb](PSVR2-v3.1-wired.glb) adds the lead. The contact rows use `USB.Terminals` and `Connector.Contact`. Both glTF 2.0 files contain eight animation clips, four embedded normal maps and one emission mask. Provide scene lighting and an environment for the glass. All buffers are internal. No decoder or device access is required.
+[PSVR2-v3.2.glb](PSVR2-v3.2.glb) omits the long cable and USB-C end. The proprietary plug, short flex, connector marks and rear strain relief remain. [PSVR2-v3.2-wired.glb](PSVR2-v3.2-wired.glb) adds the lead. The contact rows use `USB.Terminals` and `Connector.Contact`. Both glTF 2.0 files contain eight animation clips, four embedded normal maps, one emission mask and a separate RGBA label. Provide scene lighting and an environment for the glass. All buffers are internal. No decoder or device access is required.
 
 One unit is **one metre**. Orbit around `PSVR2` at (0, 0, 0), near the centre of the short-band housing envelope. In the right-handed GLB, +Y is up, +Z points out of the visor, and +X is **wearer left**. L and R always refer to the wearer. For a frontal view put the camera on +Z. Start with a 0.39 m horizontal field at the target. For the wired model, exclude `Cable_Coil` from auto-framing and hide that subtree to match the primary model. Keep `Tether`, `Bridge.Plug` and `Bridge.Flex` visible.
 
-In Blender 4.3 the same axes are +Z up, −Y forward and +X wearer left. Convert a Blender vector (x, y, z) to GLB (x, z, −y). In [PSVR2-v3.1.blend](PSVR2-v3.1.blend), enable both viewport and render visibility on the **Optional USB lead** collection to restore the cable. The source has packed maps, separate meshes and muted NLA tracks for a neutral opening pose. Enable only the track being tested. Enable all three Adjust_IPD tracks together.
+In Blender 4.3 the same axes are +Z up, −Y forward and +X wearer left. Convert a Blender vector (x, y, z) to GLB (x, z, −y). In [PSVR2-v3.2.blend](PSVR2-v3.2.blend), enable both viewport and render visibility on the **Optional USB lead** collection to restore the cable. The source has packed maps, separate meshes and muted NLA tracks for a neutral opening pose. Enable only the track being tested. Enable all three Adjust_IPD tracks together.
+
+## R3.2 assembly changes
+
+- `ScopeSlide` → `Label.Left` → `Identity.Ink` uses only `TEXCOORD_0`. It shares the eye-bed origin, follows the scope and has no separate motion. Projection centre in GLB metres is (+0.0875, −0.0293, +0.0512). The 33.6 mm field follows clipped eye-bed triangles. A 0.045 mm rendering offset prevents coincident faces. The substrate remains `EyeBox.Bed` with `Chassis.Graphite`. Keep camera near/far planes close to the product for depth precision.
+- Use [the offline editor](../Label/index.html) and [runtime API](../Label/README.md) for a live serial, QR and origin line. Set the base-colour texture to sRGB with straight alpha. Preserve UV orientation. The [default PNG](../Label/Label.png) is embedded in all three assets. Hiding this node restores the unprinted finish. Blender users can replace the PNG and run `blender -b Model/PSVR2-v3.2.blend --python-exit-code 1 -P Label/refresh.py` from the project root on a working copy. This overwrites the blend.
+- `EarphoneAnchor` on wearer right has `Anchor.Wall` and `Anchor.Shadow`. The cylindrical opening receives the earphone fastener. `Jack_3mm5` on wearer left has `Jack.Bezel` and `Jack.Shadow`. The two former Port.Base meshes are retired. Both seats are cut into `Band.Inlay`. `Cable.StrainRelief` follows `Tether` in both versions.
+- The [atlas](../Atlas/PSVR2-R03-2-Atlas.pdf) retains stable drawing numbers. Use node names across files, as unwired indices differ. `Crosswalk.csv` in the measurement archive maps the old wired IDs.
 
 ## Upper exhaust
 
 All vent meshes are fixed children of `ScopeSlide`. The two outlets are `Vent.Duct_L` and `Vent.Duct_R`. Each has five dividers named `Vent.Rib_L1` through `Vent.Rib_L5` and `Vent.Rib_R1` through `Vent.Rib_R5`, numbered from the centre out. Sidewalls and curved edges use the `Vent.Cheek_`, `Vent.Return_` and `Vent.Trim_` prefixes. `Vent.Throat` and `Vent.Wordmark` form the central portion.
 
-For highlighting, select the meshes by name. Their materials are shared across the headset. In Blender, the Studio collection includes three detail cameras. The main camera remains active.
+For highlighting, select the meshes by name. Their materials are shared across the headset. In Blender, the Studio collection includes six detail cameras. The main camera remains active.
 
 ## Mechanisms
 
@@ -43,6 +50,6 @@ The translations, depths and angles are authored estimates. The reported IPD spa
 - Pick descendants of `Camera_Upper_L`, `Camera_Upper_R`, `Camera_Lower_L` or `Camera_Lower_R`. Their origins lie at the shell apertures. Use an outline or clone the selected glass material before tinting. The four assemblies share optical finishes.
 - `Halo` holds the fixed brow and rails. `WearSensor` and `Microphone` belong to ScopeSlide. `EarpieceHolder_L`, `EarpieceHolder_R`, `Jack_3mm5`, `EarphoneAnchor` and `Tether` belong to BandSlide. The optional earbuds are absent so the sockets remain visible.
 
-The asset is a visual assembly. Rail ends overlap the receiving liner inside the rear housing. In the wired version the cable moves rigidly with the rear assembly. It has no gravity or collision simulation. See [references and validation](PSVR2-v3.1-references.md).
+The asset is a visual assembly. Rail ends overlap the receiving liner inside the rear housing. In the wired version the cable moves rigidly with the rear assembly. It has no gravity or collision simulation. See [references and validation](PSVR2-v3.2-references.md).
 
 For re-export from Blender, verify the unanimated local transforms of all four buttons against their first press keys. Blender’s NLA exporter can carry a parent slide offset into a child’s default translation. The supplied GLBs were checked against this condition.
